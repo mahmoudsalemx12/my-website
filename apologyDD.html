@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة خاصة 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8325a;
+    --blush: #f7a8b8;
+    --deep: #1a0510;
+    --cream: #fff0f4;
+    --gold: #d4a0aa;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--deep);
+    font-family: 'Tajawal', sans-serif;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  /* ===== BACKGROUND ===== */
+  .bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, #3d0a20 0%, #1a0510 50%, #0d020a 100%);
+    z-index: 0;
+  }
+
+  .bg::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8325a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  /* ===== FLOATING HEARTS ===== */
+  .hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-110vh) rotate(20deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== MAIN CARD ===== */
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(420px, 92vw);
+    background: linear-gradient(145deg, rgba(255,240,244,0.08), rgba(232,50,90,0.05));
+    border: 1px solid rgba(232,50,90,0.25);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 80px rgba(232,50,90,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+    text-align: center;
+    margin: auto;
+  }
+
+  /* ===== PASSWORD SCREEN ===== */
+  #password-screen { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+  .lock-icon {
+    font-size: 3.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .card h1 {
+    font-family: 'Amiri', serif;
+    color: var(--blush);
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+
+  .card p.subtitle {
+    color: var(--gold);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .input-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  input[type="password"] {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid rgba(232,50,90,0.3);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 0.2em;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  input[type="password"]::placeholder { color: rgba(255,255,255,0.3); letter-spacing: 0; }
+
+  input[type="password"]:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 20px rgba(232,50,90,0.2);
+  }
+
+  input.shake {
+    animation: shake 0.4s ease;
+    border-color: #ff4466 !important;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  .error-msg {
+    color: #ff6080;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+    transition: opacity 0.3s;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e8325a, #c0193a);
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(232,50,90,0.4);
+  }
+
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232,50,90,0.5); }
+  .btn:active { transform: translateY(0); }
+
+  /* ===== LETTER SCREEN ===== */
+  #letter-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    animation: fadeIn 1s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Envelope */
+  .envelope-wrap {
+    position: relative;
+    width: 160px;
+    height: 110px;
+    cursor: pointer;
+    perspective: 600px;
+  }
+
+  .envelope {
+    position: relative;
+    width: 160px;
+    height: 110px;
+    transition: transform 0.6s ease;
+  }
+
+  .env-body {
+    width: 160px;
+    height: 110px;
+    background: linear-gradient(160deg, #c0193a, #8b0a28);
+    border-radius: 4px 4px 8px 8px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-top: 60px solid #e8325a;
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.6s ease 0.2s;
+    z-index: 10;
+  }
+
+  .env-flap.open { transform: rotateX(-180deg); }
+
+  .env-left {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-bottom: 55px solid #9b1530;
+    border-right: 80px solid transparent;
+  }
+
+  .env-right {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 0; height: 0;
+    border-bottom: 55px solid #9b1530;
+    border-left: 80px solid transparent;
+  }
+
+  .letter-paper {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+    background: var(--cream);
+    border-radius: 4px;
+    transition: transform 0.6s ease 0.5s, bottom 0.6s ease 0.5s;
+    z-index: 5;
+  }
+
+  .letter-paper.rise {
+    bottom: 90px;
+    transform: translateX(-50%) scale(1.1);
+  }
+
+  .tap-hint {
+    color: var(--gold);
+    font-size: 0.8rem;
+    opacity: 0.7;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+
+  /* Letter content */
+  .letter-content {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeIn 0.8s ease;
+    text-align: right;
+  }
+
+  .letter-content.show { display: flex; }
+
+  .letter-date {
+    font-size: 0.8rem;
+    color: var(--gold);
+    text-align: left;
+    opacity: 0.7;
+  }
+
+  .letter-text {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--cream);
+    background: rgba(255,255,255,0.04);
+    border-right: 3px solid var(--rose);
+    padding: 1rem 1rem 1rem 0.8rem;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .letter-sig {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: var(--blush);
+    text-align: left;
+    font-style: italic;
+  }
+
+  .hearts-burst {
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    animation: heartBeat 1s ease infinite;
+  }
+
+  @keyframes heartBeat {
+    0%,100%{transform:scale(1)} 50%{transform:scale(1.2)}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="hearts-container" id="hearts"></div>
+
+<div class="card">
+  <!-- Password Screen -->
+  <div id="password-screen">
+    <div class="lock-icon">💝</div>
+    <h1>افتحي ابيبي 💝</h1>
+    <p class="subtitle">أدخل الباسورد لفتح الرسالة</p>
+    <div class="input-wrap">
+      <input type="password" id="passInput" placeholder="✦ ✦ ✦ ✦ ✦" maxlength="20" />
+    </div>
+    <p class="error-msg" id="errMsg"></p>
+    <button class="btn" onclick="checkPass()">افتح الرسالة 💌</button>
+  </div>
+
+  <!-- Letter Screen -->
+  <div id="letter-screen">
+    <div class="envelope-wrap" id="envWrap" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="env-body"></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-flap" id="flap"></div>
+        <div class="letter-paper" id="paper"></div>
+      </div>
+    </div>
+    <p class="tap-hint" id="tapHint">✨ اضغط على الظرف لفتح الرسالة ✨</p>
+
+    <div class="letter-content" id="letterContent">
+      <p class="letter-date">📅 اليوم، بكل صدق</p>
+      <div class="letter-text">
+        السلام عليكم ورحمه الله وبركاته يلا بسم الله 🌸<br><br>
+        عاملة ايه ابيبي؟<br><br>
+        بدي اقولك اني اسف وحقك عليا،<br>
+        انا عارف اني بعمل حاجات غلط<br>
+        بس والله مش بيبقي قصدي،<br>
+        ده مش مبرر بس عايزك تسامحيني<br>
+        عشان والله بحبك ومليش غيرك في الدنيا دي. 💕<br><br>
+        والله يا حبيبتي مش عايز غيرك،<br>
+        وعايز اشوفك مبسوطة ومرتاحة علطول. 🌹<br><br>
+        بحبك يملوكتي وربنا يخليكي ليا<br>
+        ونفضل مع بعض علطول. 💖<br><br>
+        انتي والله كل حاجة بالنسبالي،<br>
+        احلى وأغلى حاجة في الدنيا دي عندي.<br>
+        والله بحبك وبموت فيكي<br>
+        وما بقدر استنى ليوم الخميس! 🥺<br><br>
+        وانتظريني غدا إن شاء الله الأربعاء<br>
+        الساعة الثانية ظهراً بتوقيت القاهرة،<br>
+        وهاتي معاكي الشنطة البيج. 👜
+      </div>
+      <div class="hearts-burst">💖 💗 💕</div>
+      <p class="letter-sig">— بكل محبة واعتزاز 🌹</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== HEARTS =====
+  const heartEmojis = ['❤️','💕','💗','💖','💝','🌹','✨','💞'];
+  const container = document.getElementById('hearts');
+
+  function spawnHeart() {
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+    const dur = 6 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 4 + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);
+  }
+
+  setInterval(spawnHeart, 600);
+  for (let i = 0; i < 10; i++) spawnHeart();
+
+  // ===== PASSWORD =====
+  // ✏️ غيّر الباسورد هنا
+  const PASSWORD = '9122007';
+
+  function checkPass() {
+    const val = document.getElementById('passInput').value;
+    const err = document.getElementById('errMsg');
+    const inp = document.getElementById('passInput');
+
+    if (val === PASSWORD) {
+      document.getElementById('password-screen').style.display = 'none';
+      const ls = document.getElementById('letter-screen');
+      ls.style.display = 'flex';
+    } else {
+      err.textContent = '❌ باسورد غلط، حاول مرة ثانية';
+      inp.classList.add('shake');
+      setTimeout(() => inp.classList.remove('shake'), 500);
+      setTimeout(() => err.textContent = '', 2500);
+    }
+  }
+
+  document.getElementById('passInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPass();
+  });
+
+  // ===== ENVELOPE =====
+  let opened = false;
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    document.getElementById('flap').classList.add('open');
+    document.getElementById('paper').classList.add('rise');
+    document.getElementById('tapHint').style.display = 'none';
+
+    setTimeout(() => {
+      document.getElementById('envWrap').style.display = 'none';
+      document.getElementById('letterContent').classList.add('show');
+      // extra hearts burst
+      for (let i = 0; i < 20; i++) spawnHeart();
+    }, 1200);
+  }
+</script>
+</body>
+</html>
